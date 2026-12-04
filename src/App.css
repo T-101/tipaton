@@ -13,3 +13,10 @@ body {
   margin-left: 0.5rem;
   margin-right: 0.5rem;
 }
+
+.ui.accordion button.title {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+}

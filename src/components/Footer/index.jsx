@@ -1,15 +1,10 @@
-import React from 'react';
-import {Menu} from 'semantic-ui-react';
-
 export default function FooterComponent() {
     return (
-        <Menu borderless fixed="bottom">
-            <Menu.Item>
-                Janoisena tämäkin idea syntyi
-            </Menu.Item>
-            <Menu.Item position="right">
+        <div className="ui borderless bottom fixed menu">
+            <div className="item">Janoisena tämäkin idea syntyi</div>
+            <div className="right item">
                 <a href="https://github.com/T-101/tipaton">Github</a>
-            </Menu.Item>
-        </Menu>
-    )
+            </div>
+        </div>
+    );
 }

@@ -1,25 +1,18 @@
-import React from 'react';
-import {Card as SemanticCard, Divider} from 'semantic-ui-react';
-
 export default function Card(props) {
-    const headerTextAlign = props.headerTextAlign || "center";
+    const alignment = props.headerTextAlign || 'center';
     return (
-        <SemanticCard fluid style={props.style}>
-            <SemanticCard.Content>
-                <SemanticCard.Header textAlign={headerTextAlign}>
-                    {props.header}
-                </SemanticCard.Header>
+        <div className="ui fluid card" style={props.style}>
+            <div className="content">
+                <div className={`header ${alignment} aligned`}>{props.header}</div>
                 {props.altered !== 0 && props.start &&
-                    <SemanticCard.Content textAlign={headerTextAlign} style={{fontSize: 10}}>
+                    <div className={`content ${alignment} aligned`} style={{fontSize: 10}}>
                         <strong>Start: </strong>{props.start}<br/>
                         <strong>End: </strong>{props.end}
-                    </SemanticCard.Content>
+                    </div>
                 }
-                {props.divider && <Divider/>}
-                <SemanticCard.Content textAlign={headerTextAlign}>
-                    {props.children}
-                </SemanticCard.Content>
-            </SemanticCard.Content>
-        </SemanticCard>
-    )
+                {props.divider && <div className="ui divider"/>}
+                <div className={`content ${alignment} aligned`}>{props.children}</div>
+            </div>
+        </div>
+    );
 }

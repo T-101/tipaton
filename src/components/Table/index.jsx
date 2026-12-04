@@ -1,5 +1,4 @@
 import React from 'react';
-import {Table} from 'semantic-ui-react';
 import {getRemaining} from '../../utils'
 
 export default function TableComponent(props) {
@@ -12,15 +11,15 @@ export default function TableComponent(props) {
     ]
 
     return (
-        <Table basic="very" compact celled unstackable>
-            <Table.Body>
+        <table className="ui very basic compact celled unstackable table">
+            <tbody>
                 {tableContents.map((row, key) => (
-                    <Table.Row key={key}>
-                        <Table.Cell textAlign="right">{getRemaining(props.dateTime, row.short)}</Table.Cell>
-                        <Table.Cell>{row.long}</Table.Cell>
-                    </Table.Row>
+                    <tr key={key}>
+                        <td className="right aligned">{getRemaining(props.dateTime, row.short)}</td>
+                        <td>{row.long}</td>
+                    </tr>
                 ))}
-            </Table.Body>
-        </Table>
+            </tbody>
+        </table>
     )
 }

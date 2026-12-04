@@ -1,7 +1,7 @@
 body {
     margin: 0;
     /* background-color: #000000 !important; */
-    background: url("../public/bg_stars.jpg") !important;
+    background: url("/bg_stars.jpg") !important;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
@@ -10,7 +10,7 @@ body {
 }
 
 #bg {
-    background: url("../public/bg_e6e6fa.png") !important;
+    background: url("/bg_e6e6fa.png") !important;
     opacity: 0.0;
     top: 0;
     left: 0;

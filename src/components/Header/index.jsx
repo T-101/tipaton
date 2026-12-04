@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
-import { Header } from 'semantic-ui-react';
 
 const HeaderComponent = (props) => {
     const [alternateTitle, setAlternateTitle] = useState(false);
     return (
         <>
-            <Header />
-            <Header textAlign="center" block style={props.style}>
+            <div className="ui header"/>
+            <div className="ui center aligned block header" style={props.style}>
                 <div
                     onMouseOver={() => setAlternateTitle(true)}
                     onMouseLeave={() => setAlternateTitle(false)}
@@ -17,7 +16,7 @@ const HeaderComponent = (props) => {
                         : 'Tipaton Tammikuu '}
                     {props.year}
                 </div>
-            </Header>
+            </div>
         </>
     )
 }

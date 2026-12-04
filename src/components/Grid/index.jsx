@@ -1,4 +1,3 @@
-import {Grid as SemanticGrid} from "semantic-ui-react";
 import Card from "../Card";
 import {elapsedDays, getPercent, getLevelName} from "../../utils";
 import TableComponent from "../Table";
@@ -6,9 +5,9 @@ import React from "react";
 
 export default function Grid(props) {
     return (
-        <SemanticGrid centered stackable columns={3}>
-            <SemanticGrid.Row>
-                <SemanticGrid.Column>
+        <div className="ui centered stackable three column grid">
+            <div className="row">
+                <div className="column">
                     <Card
                         header={"Päivä " + elapsedDays() + "/31"}
                         altered={props.altered}
@@ -25,13 +24,13 @@ export default function Grid(props) {
                         {getLevelName(Number(getPercent()))}
                     </Card>
 
-                </SemanticGrid.Column>
-                <SemanticGrid.Column>
+                </div>
+                <div className="column">
                     <Card header="Jäljellä">
                         <TableComponent {...props} />
                     </Card>
-                </SemanticGrid.Column>
-            </SemanticGrid.Row>
-        </SemanticGrid>
+                </div>
+            </div>
+        </div>
     )
 }

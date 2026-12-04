@@ -1,5 +1,4 @@
 import React, {useState, useEffect} from 'react';
-import {Container, Header, Grid as SemanticGrid, AccordionTitle, AccordionContent, Accordion} from 'semantic-ui-react'
 import Snowfall from 'react-snowfall'
 import HeaderComponent from './Header';
 import FooterComponent from './Footer';
@@ -102,26 +101,24 @@ export default function MainComponent() {
 
     const altered = alteredStartDate()
     const [dateTime, setDateTime] = useState(new Date())
-    const [timerHandler, setTimerHandler] = useState(null)
     const start = funcStart()
     const end = funcEnd()
     const year = funcEnd().getFullYear()
     const [stats, setStats] = useState()
-    const developerCracked = funcDeveloperCracked(process.env.REACT_APP_DEVELOPER_CRACKED)
-    const backGround = document.querySelector("#bg")
+    const developerCracked = funcDeveloperCracked(import.meta.env.VITE_DEVELOPER_CRACKED)
     const [accordionState, setAccordionState] = useState(false)
 
-    backGroundOpacity(new Date(), backGround) // set initial value so the screen doesnt blink at start
-
     useEffect(() => {
-        if (!timerHandler) {
-            setTimerHandler(setInterval(() => {
-                const now = new Date()
-                setDateTime(now)
-                backGroundOpacity(now, backGround)
-            }, 1000))
+        const background = document.querySelector('#bg')
+        const updateClock = () => {
+            const now = new Date()
+            setDateTime(now)
+            if (background) backGroundOpacity(now, background)
         }
-    }, [timerHandler, backGround])
+        updateClock()
+        const timer = setInterval(updateClock, 1000)
+        return () => clearInterval(timer)
+    }, [])
 
     useEffect(() => {
         if (!stats) {
@@ -149,7 +146,7 @@ export default function MainComponent() {
 
 
     return (
-        <Container text>
+        <div className="ui text container">
             <HeaderComponent {...{altered, year}} style={boxShadow()}/>
             {
                 elapsedDays() > 31
@@ -176,27 +173,27 @@ export default function MainComponent() {
                     }}
                 />
             }
-            {stats && <Header textAlign="center" block style={boxShadow()}>
-                <Accordion>
-                    <AccordionTitle onClick={() => setAccordionState(!accordionState)}>
+            {stats && <div className="ui center aligned block header" style={boxShadow()}>
+                <div className="ui accordion">
+                    <button type="button" className={`title${accordionState ? " active" : ""}`} aria-expanded={accordionState} onClick={() => setAccordionState(!accordionState)}>
                         Katso käyttäjätilastoja
-                    </AccordionTitle>
-                    <AccordionContent active={accordionState}>
+                    </button>
+                    <div className={`content${accordionState ? " active" : ""}`} hidden={!accordionState}>
                         <Line options={chartOptions} data={getData(stats.month.results)}/>
                         <hr/>
-                        <SemanticGrid stackable columns={5} style={{fontSize: "12px"}}>
-                            <SemanticGrid.Column>Palvelun aloittamisesta</SemanticGrid.Column>
-                            <SemanticGrid.Column>Sivulatauksia: {stats.alltime.results.pageviews.value}</SemanticGrid.Column>
-                            <SemanticGrid.Column>Vieraita: {stats.alltime.results.visitors.value}</SemanticGrid.Column>
-                            <SemanticGrid.Column>Vierailuja: {stats.alltime.results.visits.value}</SemanticGrid.Column>
-                        </SemanticGrid>
+                        <div className="ui stackable five column grid" style={{fontSize: "12px"}}>
+                            <div className="column">Palvelun aloittamisesta</div>
+                            <div className="column">Sivulatauksia: {stats.alltime.results.pageviews.value}</div>
+                            <div className="column">Vieraita: {stats.alltime.results.visitors.value}</div>
+                            <div className="column">Vierailuja: {stats.alltime.results.visits.value}</div>
+                        </div>
 
-                    </AccordionContent>
-                </Accordion>
+                    </div>
+                </div>
 
-            </Header>}
+            </div>}
             <h1>&nbsp;</h1>
             <FooterComponent/>
-        </Container>
+        </div>
     )
 }
