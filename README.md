@@ -27,7 +27,8 @@ npm start
 ```
 
 Open http://localhost:3000. Alternatively, run `docker compose up`; the
-Node 24 container installs the locked dependencies automatically.
+Node 24 container installs the locked dependencies, including build tools,
+automatically before every command (including interactive shells).
 
 #### Build production files
 
@@ -39,8 +40,20 @@ npm run preview
 Deploy the generated `build/` directory. To build using Docker:
 
 ```sh
-docker compose run --rm app sh -c "npm ci && npm run build"
+docker compose run --rm app npm run build
 ```
+
+If you already have a container shell open and see `vite: not found`, run:
+
+```sh
+npm ci --include=dev
+npm run build
+```
+
+Vite is a development dependency required at build time. The container entrypoint
+explicitly includes development dependencies even when `NODE_ENV=production`.
+After updating the Compose configuration, recreate an existing container with
+`docker compose up --force-recreate` to use the new entrypoint.
 
 #### Tests
 

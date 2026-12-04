@@ -2,7 +2,8 @@ services:
   app:
     image: node:24-alpine
     container_name: tipaton_react
-    command: sh -c "npm ci && npm start"
+    entrypoint: ["sh", "/frontend/docker-entrypoint.sh"]
+    command: ["npm", "start"]
     volumes:
       - .:/frontend
       - node_modules:/frontend/node_modules
